@@ -1,0 +1,46 @@
+# Knowledge source registry for the knowledgebase subagent.
+# Replace placeholder values with your real IDs before querying.
+# The subagent reads this file on every invocation to scope searches.
+
+git:
+  repos:
+    # Local markdown/docs in this repository
+    - name: engineering-docs
+      path: ./docs
+      description: Local runbooks, incident notes, and team documentation
+
+    # Remote repo for PRs, issues, commits (GitHub MCP)
+    - name: main-app
+      remote: org/main-app
+      description: Primary application repo — search PRs, issues, and commits
+
+box:
+  folders:
+  # Box folder IDs — find via Box web UI or `box folders:get <id>`
+  # - id: "123456789"
+  #   name: Engineering Runbooks
+  #   description: Runbooks and operational docs
+
+  hubs:
+  # Optional Box Hubs for curated knowledge collections
+  # - id: "hub-id"
+  #   name: Incident Knowledge Hub
+
+jira:
+  # Atlassian cloud ID — from getAccessibleAtlassianResources or Jira URL
+  cloud_id: "<your-atlassian-cloud-id>"
+  default_projects:
+    - ENG
+    - OPS
+  boards:
+    - Engineering Board
+
+slack:
+  channels:
+  # Channel IDs (C… / G…) — not user IDs (U…)
+  # - id: "C01234567"
+  #   name: "#incidents"
+  #   description: Incident response discussions
+  # - id: "C07654321"
+  #   name: "#engineering"
+  #   description: General engineering channel
